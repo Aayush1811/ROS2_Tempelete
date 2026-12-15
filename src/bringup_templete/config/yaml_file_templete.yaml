@@ -1,0 +1,5 @@
+parameter_node:
+  ros__parameters:
+    robot_name: "turtle"
+    max_speed: 2.0
+    use_lidar: true
