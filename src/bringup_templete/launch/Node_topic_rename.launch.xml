@@ -1,0 +1,11 @@
+<launch>
+  <node pkg="my_template_pkg"
+        exec="Node_Topic_Name"
+        name="custom_publisher_node"
+        output="screen">
+
+    <!-- Rename Topic_Name to custom_topic_name -->
+    <remap from="Topic_Name" to="custom_topic_name" />
+    
+  </node>
+</launch>

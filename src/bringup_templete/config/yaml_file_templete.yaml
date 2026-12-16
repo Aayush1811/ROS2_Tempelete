@@ -1,5 +1,5 @@
-parameter_node:
+parameter_node:              # This is node name
   ros__parameters:
-    robot_name: "turtle"
+    robot_name: "turtle"       # Param_name: param_value
     max_speed: 2.0
     use_lidar: true
