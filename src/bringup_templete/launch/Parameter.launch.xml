@@ -1,0 +1,14 @@
+<launch>
+  <node pkg="my_template_pkg"
+        exec="parameter_node"
+        name="parameter_node" 
+        output="screen">
+
+    <!-- Load YAML parameters -->
+    <param from="$(find-pkg-share bringup_templete)/config/yaml_file_templete.yaml" />
+
+  </node>
+</launch>
+ 
+
+<!-- "name" in node tag must match the top-level node key in yaml_file_templete.yaml -->
