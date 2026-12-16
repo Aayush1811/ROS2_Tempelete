@@ -29,7 +29,7 @@ setup(
             "Node_Topic_Name = my_template_pkg.Topic_templete:main",
             "Node_Subscrieber_Name = my_template_pkg.Subscrieber_templete:main",
             "Node_Service_Name = my_template_pkg.service_templete:main",
-            "Client_Node_Name = my_template_pkg.client_templete:main"
+            "Client_Node_Name = my_template_pkg.client_templete:main",
             "parameter_node = my_template_pkg.Parameter:main"
         ],
     },

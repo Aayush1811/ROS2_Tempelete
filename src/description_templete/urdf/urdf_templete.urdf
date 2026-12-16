@@ -12,7 +12,6 @@
   <!-- 1. Base link (reference frame of the robot) -->
   <link name="base_link">
     <visual>
-      <!-- Offset relative to base_link origin: xyz="x y z" rpy="roll pitch yaw" (radians) -->
       <origin xyz="0.0 0.0 0.10" rpy="0.0 0.0 0.0"/>
       <geometry>
         <box size="0.40 0.30 0.15"/>
@@ -37,7 +36,7 @@
     </inertial>
   </link>
 
-  <!-- 2. Wheel link (cylinder / mesh example) -->
+  <!-- 2. Left wheel link & continuous joint (+Y side) -->
   <link name="left_wheel_link">
     <visual>
       <!-- Cylinder axis is Z by default; rotate 90 deg (pi/2 rad) around X to align with Y -->
@@ -48,7 +47,7 @@
       <material name="dark_wheel"/>
     </visual>
 
-    <!-- Example of using a 3D mesh file instead of a primitive shape:
+    <!-- Example of using a 3D mesh file instead of a primitive shape
     <visual>
       <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
       <geometry>
@@ -74,8 +73,7 @@
     </inertial>
   </link>
 
-  <!-- 3. Continuous joint (for rotating wheels) -->
-  <!-- Joint types: fixed | revolute | continuous | prismatic -->
+  <!-- Joint types fixed | revolute | continuous | prismatic -->
   <joint name="left_wheel_joint" type="continuous">
     <parent link="base_link"/>
     <child link="left_wheel_link"/>
@@ -84,6 +82,41 @@
     <!-- Rotation axis (1 = active along that axis) -->
     <axis xyz="0.0 1.0 0.0"/>
     <!-- Optional limits/dynamics for revolute/prismatic/continuous joints -->
+    <dynamics damping="0.1" friction="0.1"/>
+  </joint>
+
+  <!-- 3. Right wheel link & continuous joint (-Y side) -->
+  <link name="right_wheel_link">
+    <visual>
+      <origin xyz="0.0 0.0 0.0" rpy="1.5708 0.0 0.0"/>
+      <geometry>
+        <cylinder radius="0.08" length="0.05"/>
+      </geometry>
+      <material name="dark_wheel"/>
+    </visual>
+
+    <collision>
+      <origin xyz="0.0 0.0 0.0" rpy="1.5708 0.0 0.0"/>
+      <geometry>
+        <cylinder radius="0.08" length="0.05"/>
+      </geometry>
+    </collision>
+
+    <inertial>
+      <origin xyz="0.0 0.0 0.0" rpy="1.5708 0.0 0.0"/>
+      <mass value="0.5"/>
+      <inertia ixx="0.0009" ixy="0.0" ixz="0.0"
+               iyy="0.0009" iyz="0.0"
+               izz="0.0016"/>
+    </inertial>
+  </link>
+
+  <joint name="right_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="right_wheel_link"/>
+    <!-- Negated Y value places the right wheel symmetrically on the -Y side -->
+    <origin xyz="0.10 -0.175 0.08" rpy="0.0 0.0 0.0"/>
+    <axis xyz="0.0 1.0 0.0"/>
     <dynamics damping="0.1" friction="0.1"/>
   </joint>
 
